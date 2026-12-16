@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gym Rat 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --surface-2:#f0eee9; --border:#e4e1d9;
+  --fg:#1b1a17; --muted:#726d64; --faint:#a49e93;
+  --accent:#e8622a; --accent-weak:rgba(232,98,42,.12);
+  --good:#1f9d57; --good-weak:rgba(31,157,87,.13);
+  --warn:#bb8a1e; --warn-weak:rgba(187,138,30,.14);
+  --bad:#d8453b; --bad-weak:rgba(216,69,59,.12);
+  --shadow:0 1px 2px rgba(30,25,15,.05),0 6px 20px rgba(30,25,15,.05);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Figtree',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141310; --surface:#1f1d19; --surface-2:#282420; --border:#35302a;
+  --fg:#f2efe9; --muted:#a39d91; --faint:#726c62;
+  --accent:#ff7a45; --accent-weak:rgba(255,122,69,.16);
+  --good:#3fcf79; --good-weak:rgba(63,207,121,.15);
+  --warn:#e0b24d; --warn-weak:rgba(224,178,77,.16);
+  --bad:#ff6b5e; --bad-weak:rgba(255,107,94,.15);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding-inline:16px;padding-block:20px 56px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.tnum{font-variant-numeric:tabular-nums}
+button{font-family:var(--body);cursor:pointer}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px;flex:none}
+.brand .ttl{font-weight:800;font-size:18px;line-height:1.05}
+.brand .sub{color:var(--muted);font-size:12px;font-weight:500}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:600}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good-weak);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,157,87,.4)}70%{box-shadow:0 0 0 7px rgba(31,157,87,0)}100%{box-shadow:0 0 0 0 rgba(31,157,87,0)}}
+
+.pot{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;position:relative;overflow:hidden}
+.pot::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:var(--accent-weak)}
+.pot .lbl{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.pot .big{font-family:var(--display);font-weight:800;font-size:clamp(38px,12vw,60px);line-height:1;margin:6px 0 2px;letter-spacing:-.02em}
+.pot .ctx{color:var(--muted);font-size:13.5px;font-weight:500;position:relative}
+.bar{height:9px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:14px;position:relative}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.barcap{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px;font-weight:500}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px}
+.kpi .n{font-family:var(--display);font-weight:800;font-size:22px;line-height:1}
+.kpi .k{color:var(--muted);font-size:11.5px;font-weight:600;margin-top:5px}
+.kpi.good .n{color:var(--good)} .kpi.bad .n{color:var(--bad)}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+.sechead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+.sechead h2{font-size:16px;font-weight:700}
+.sechead .hint{color:var(--muted);font-size:12px;font-weight:500}
+
+.list{display:flex;flex-direction:column;gap:11px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
+.chead{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;user-select:none}
+.ava{width:38px;height:38px;border-radius:11px;background:var(--surface-2);color:var(--fg);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:15px;flex:none}
+.who{min-width:0;flex:1}
+.who .nm{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.who .meta{color:var(--muted);font-size:12.5px;font-weight:500;margin-top:1px}
+.amt{text-align:right;flex:none}
+.amt .v{font-family:var(--display);font-weight:800;font-size:16px}
+.amt .s{font-size:11.5px;font-weight:600;margin-top:1px}
+.s.pos{color:var(--good)} .s.neg{color:var(--bad)}
+
+.pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.pill.good{background:var(--good-weak);color:var(--good)}
+.pill.bad{background:var(--bad-weak);color:var(--bad)}
+.pill.out{background:var(--surface-2);color:var(--muted)}
+.pill.org{background:var(--accent-weak);color:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;padding:0 15px 13px}
+.cell{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-size:9.5px;font-weight:700;color:var(--faint);border:1.5px solid var(--border);background:var(--surface-2);position:relative}
+.cell.paid{background:var(--accent);border-color:var(--accent);color:#fff}
+.cell.due{border-color:var(--bad);color:var(--bad);background:var(--bad-weak)}
+.cell.future{border-style:dashed;background:transparent}
+.cell.late::after{content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:#fff}
+
+.detail{border-top:1px solid var(--border);padding:6px 15px 14px;background:var(--surface-2)}
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.mrow:last-child{border-bottom:0}
+.mrow .mn{width:42px;font-weight:700;font-size:13px;flex:none}
+.mrow .st{flex:1;font-size:12.5px;color:var(--muted);font-weight:500}
+.mrow .st b{color:var(--fg);font-weight:600}
+.lateflag{color:var(--warn);font-weight:600}
+.earlyflag{color:var(--good);font-weight:600}
+.obs{font-size:12px;color:var(--muted);font-style:italic;padding-top:9px}
+
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-weight:500;margin:2px 2px 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--border);flex:none}
+.dot.p{background:var(--accent);border-color:var(--accent)}
+.dot.d{background:var(--bad-weak);border-color:var(--bad)}
+.dot.f{border-style:dashed;background:transparent}
+
+.foot{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+.foot b{color:var(--fg)}
+.state{text-align:center;color:var(--muted);font-size:14px;padding:60px 20px}
+.state .sp{width:26px;height:26px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{background:var(--bad-weak);border:1px solid var(--bad);color:var(--bad);border-radius:12px;padding:14px;font-size:13px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <div class="state"><div class="sp"></div>Carregando o bolão…</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  "use strict";
+
+  // ---- conexão com o Supabase ----
+  var SUPABASE_URL = "https://ilahcgnaycunroaddceu.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_9wDl5Mjvv0kgGuEQxzxFIA_V6vLjyMC";
+  var db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  var PARAMS = { ano:2026, valorMensal:30, diaVencimento:10, meta:240 };
+  var MESES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  var MESES_LONG=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  var STATE={ participants:[] };
+  var ui={ expanded:null };
+
+  // ---- helpers ----
+  function brl(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function initials(nm){var p=nm.trim().split(/\s+/);return (p[0][0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase();}
+  function monthsDue(){
+    var now=new Date();
+    var m=(now.getFullYear()-PARAMS.ano)*12+(now.getMonth()+1)-(now.getDate()<PARAMS.diaVencimento?1:0);
+    return Math.max(0,Math.min(12,m));
+  }
+  function paidMonths(pt){return Object.keys(pt.pagamentos).map(Number).sort(function(a,b){return a-b;});}
+  function paidCount(pt){return Object.keys(pt.pagamentos).length;}
+  function totalPago(pt){return paidCount(pt)*PARAMS.valorMensal;}
+  function esperado(pt){
+    var due=monthsDue(), v=PARAMS.valorMensal;
+    if(pt.status==="saiu"&&pt.mesSaida!=null) return Math.min(due,pt.mesSaida)*v;
+    return due*v;
+  }
+  function saldo(pt){return totalPago(pt)-esperado(pt);}
+  function statusInfo(pt){
+    var s=saldo(pt);
+    if(pt.status==="saiu") return s>=0?{t:"Saiu · quitado",c:"out"}:{t:"Saiu · pendente",c:"bad"};
+    return s>=0?{t:"Em dia",c:"good"}:{t:"Pendente",c:"bad"};
+  }
+  function dueMonthsFor(pt){
+    var due=monthsDue();
+    if(pt.status==="saiu"&&pt.mesSaida!=null) due=Math.min(due,pt.mesSaida);
+    return due;
+  }
+  function vencDate(m){return new Date(PARAMS.ano,m-1,PARAMS.diaVencimento);}
+  function atraso(m,dateStr){
+    if(!dateStr) return null;
+    var d=new Date(dateStr+"T00:00:00");
+    return Math.round((d-vencDate(m))/86400000);
+  }
+  function fmtBR(iso){var p=iso.split("-");return p[2]+"/"+p[1];}
+
+  // ---- render ----
+  function render(){
+    var root=document.getElementById("root");
+    var due=monthsDue();
+    var caixa=0,emdia=0,pend=0,quit=0,espTot=0;
+    STATE.participants.forEach(function(p){
+      caixa+=totalPago(p); espTot+=esperado(p);
+      var si=statusInfo(p);
+      if(p.status!=="saiu"){
+        if(saldo(p)>=0) emdia++; else pend++;
+        if(paidCount(p)>=12) quit++;
+      }
+    });
+    var falta=Math.max(0,espTot-caixa);
+    var pct=espTot>0?Math.min(100,Math.round(caixa/espTot*100)):0;
+    var html="";
+
+    html+='<div class="topbar"><div class="brand"><div class="logo">GR</div><div><div class="ttl">Gym Rat 2026</div><div class="sub">Controle do bolão · meta '+PARAMS.meta+' dias</div></div></div>'+
+      '<div class="live"><i></i>ao vivo</div></div>';
+
+    html+='<div class="pot"><div class="lbl">Caixinha acumulada</div><div class="big tnum">'+brl(caixa)+'</div>'+
+      '<div class="ctx">'+due+' de 12 meses vencidos · esperado '+brl(espTot)+' até hoje</div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="barcap"><span>Arrecadado do esperado</span><span class="tnum">'+pct+'% · '+brl(caixa)+' de '+brl(espTot)+'</span></div></div>';
+
+    html+='<div class="kpis">'+
+      kpi(quit,"quitados","good")+
+      kpi(pend,"devendo",pend>0?"bad":"")+
+      kpi(brl(falta),"falta entrar",falta>0?"bad":"good")+
+      kpi(STATE.participants.filter(function(p){return p.status!=="saiu";}).length,"na ativa","")+
+      '</div>';
+
+    html+='<div class="legend"><span><i class="dot p"></i>pago</span><span><i class="dot d"></i>vencido em aberto</span><span><i class="dot f"></i>a vencer</span></div>';
+
+    html+='<div class="sechead"><h2>Participantes</h2><span class="hint">'+STATE.participants.length+' pessoas · '+brl(PARAMS.valorMensal)+'/mês</span></div>';
+
+    html+='<div class="list">';
+    STATE.participants.forEach(function(p){ html+=card(p,due); });
+    html+='</div>';
+
+    html+='<div class="foot"><b>Como funciona:</b> cada um paga '+brl(PARAMS.valorMensal)+' por mês (vencimento dia '+PARAMS.diaVencimento+') para a caixinha. No fim de 2026, quem bater os '+PARAMS.meta+' dias de treino (contados no JimHat) divide o valor acumulado. Quem não bater, perde a parte para quem bateu.<br><br>Toque num nome para ver as datas de cada pagamento.</div>';
+
+    root.innerHTML=html;
+  }
+
+  function kpi(n,k,cls){return '<div class="kpi '+(cls||"")+'"><div class="n tnum">'+n+'</div><div class="k">'+k+'</div></div>';}
+
+  function card(p,due){
+    var si=statusInfo(p), s=saldo(p), tp=totalPago(p);
+    var pm={}; paidMonths(p).forEach(function(m){pm[m]=1;});
+    var pdue=dueMonthsFor(p);
+    var h='<div class="card" data-card="'+p.id+'">';
+    h+='<div class="chead" data-act="expand" data-id="'+p.id+'">';
+    h+='<div class="ava">'+esc(initials(p.nome))+'</div>';
+    h+='<div class="who"><div class="nm">'+esc(p.apelido)+(p.organizador?' <span class="pill org">organizador</span>':'')+'</div>'+
+       '<div class="meta">'+paidCount(p)+' de '+(p.status==="saiu"?pdue:12)+' meses · <span class="pill '+si.c+'">'+si.t+'</span></div></div>';
+    h+='<div class="amt"><div class="v tnum">'+brl(tp)+'</div><div class="s '+(s>=0?"pos":"neg")+' tnum">'+(s>=0?(s===0?"quitado":"+"+brl(s)):"−"+brl(Math.abs(s)))+'</div></div>';
+    h+='</div>';
+
+    h+='<div class="grid">';
+    for(var m=1;m<=12;m++){
+      var cls="cell",lbl=MESES[m-1];
+      if(pm[m]){cls+=" paid";var at=atraso(m,p.pagamentos[m].date);if(at!=null&&at>0)cls+=" late";}
+      else if(m<=pdue){cls+=" due";}
+      else {cls+=" future";}
+      h+='<div class="'+cls+'" title="'+MESES_LONG[m-1]+'">'+lbl+'</div>';
+    }
+    h+='</div>';
+
+    if(ui.expanded===p.id){
+      h+='<div class="detail">';
+      for(var m2=1;m2<=12;m2++){
+        var paid=!!pm[m2], d=paid?p.pagamentos[m2].date:null, at=paid?atraso(m2,d):null;
+        h+='<div class="mrow"><div class="mn">'+MESES[m2-1]+'</div><div class="st">';
+        if(paid){
+          h+='<b>Pago</b>'+(d?' em '+fmtBR(d):' (sem data)');
+          if(at!=null){ if(at>0)h+=' · <span class="lateflag">'+at+'d de atraso</span>'; else if(at<0)h+=' · <span class="earlyflag">'+Math.abs(at)+'d adiantado</span>'; else h+=' · no prazo'; }
+        } else {
+          h+= m2<=pdue? '<span style="color:var(--bad);font-weight:600">Em aberto</span>' : 'A vencer';
+        }
+        h+='</div></div>';
+      }
+      if(p.obs) h+='<div class="obs">'+esc(p.obs)+'</div>';
+      h+='</div>';
+    }
+    h+='</div>';
+    return h;
+  }
+
+  // ---- eventos ----
+  document.getElementById("root").addEventListener("click",function(e){
+    var t=e.target.closest("[data-act]"); if(!t) return;
+    if(t.getAttribute("data-act")==="expand"){
+      var id=t.getAttribute("data-id");
+      ui.expanded=ui.expanded===id?null:id;
+      render();
+    }
+  });
+
+  // ---- carregar dados ----
+  function showError(msg){
+    document.getElementById("root").innerHTML='<div class="topbar"><div class="brand"><div class="logo">GR</div><div><div class="ttl">Gym Rat 2026</div></div></div></div><div class="err"><b>Não consegui carregar os dados.</b><br>'+esc(msg)+'</div>';
+  }
+
+  async function load(){
+    try{
+      var pr = await db.from("participants").select("*").order("ordem");
+      if(pr.error) throw pr.error;
+      var pay = await db.from("payments").select("participant_id,ref_month,pago_em");
+      if(pay.error) throw pay.error;
+
+      var byId={};
+      STATE.participants = pr.data.map(function(row){
+        var obj={ id:row.id, nome:row.nome, apelido:row.apelido, organizador:row.organizador,
+                  status:row.status, mesSaida:row.mes_saida, obs:row.obs, pagamentos:{} };
+        byId[row.id]=obj;
+        return obj;
+      });
+      pay.data.forEach(function(r){
+        var o=byId[r.participant_id];
+        if(o) o.pagamentos[r.ref_month]={ date:r.pago_em };
+      });
+      render();
+    }catch(err){
+      showError((err&&err.message)?err.message:String(err));
+    }
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
